@@ -21,7 +21,8 @@ Every organization has to control **who can access what**. Without a central sys
 
 ## Architecture
 
-<img width="1200" height="840" alt="Architecture diagram" src="https://github.com/user-attachments/assets/39864eb1-1c79-44ea-baa2-ef80c69484e4" />
+<img width="1200" height="840" alt="lab1-ad-architecture" src="https://github.com/user-attachments/assets/dee322d3-bbd7-4f18-808c-075eb0c9cc03" />
+
 
 ## Lab Environment
 
@@ -47,7 +48,8 @@ Check:
 Get-WindowsFeature AD-Domain-Services, GPMC
 ```
 
-<img width="1122" height="766" alt="AD DS and GPMC installed" src="https://github.com/user-attachments/assets/68f7684c-5667-4403-85e3-4e5172eb8008" />
+<img width="1259" height="962" alt="01 - AD IAM - Step 1-eddfe752e49f4501ba50b1e153d9e9d8" src="https://github.com/user-attachments/assets/46bfd78e-3358-478e-96cf-20fa5f3cf014" />
+
 
 ## Step 2: Promote the server to a domain controller
 
@@ -60,7 +62,8 @@ Import-Module ADDSDeployment
 Install-ADDSForest -DomainName 'lab.local' -DomainNetBiosName 'LAB' -InstallDns:$true -SafeModeAdministratorPassword (ConvertTo-SecureString 'YourDSRMPassword!' -AsPlainText -Force) -Force:$true
 ```
 
-<img width="1117" height="766" alt="Domain controller promotion" src="https://github.com/user-attachments/assets/a81e3e62-ed65-41d8-bbf3-cd5395584a85" />
+<img width="1117" height="766" alt="Active Directory Installation Restart Prompt in Windows PowerShell ISE-de07244b80894af59f6441d39eca1d4c" src="https://github.com/user-attachments/assets/0594dec6-4a1d-4775-aa20-0e4c1ab75ec6" />
+
 
 ## Step 3: Build the organizational unit (OU) structure
 
@@ -80,7 +83,8 @@ Check:
 Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName
 ```
 
-<img width="1164" height="799" alt="OU structure" src="https://github.com/user-attachments/assets/b9ee9f8d-cffc-412c-8229-d6589350c82a" />
+<img width="1164" height="799" alt="Windows PowerShell ISE and Active Directory Users and Computers Interface-9a2f122e31ed4bb681114a53cd79bc88" src="https://github.com/user-attachments/assets/7fd7d72e-4931-4fdb-bdb7-18fb422f3498" />
+
 
 ## Step 4: Create the security groups
 
@@ -93,7 +97,8 @@ New-ADGroup -Name "HR_Users" -GroupScope Global -GroupCategory Security -Path "O
 New-ADGroup -Name "Sales_Users" -GroupScope Global -GroupCategory Security -Path "OU=Sales,DC=lab,DC=local"
 ```
 
-<img width="1155" height="800" alt="Security groups" src="https://github.com/user-attachments/assets/94af20c3-7af7-41a7-ac5c-55fe18545501" />
+<img width="1155" height="800" alt="Active Directory Group Management with PowerShell ISE and Management Console-e93fbbca6f2c4888844d6e432a8f8016" src="https://github.com/user-attachments/assets/c4ed4f52-b1bd-4f3a-9152-b8e4ffd2c8f4" />
+
 
 ## Step 5: Create the user accounts
 
@@ -123,7 +128,8 @@ Add-ADGroupMember -Identity "Sales_Users" -Members "david.smith"
 
 > The backtick (`` ` ``) at the end of a line means "this command continues on the next line." It must be the last character on the line.
 
-<img width="1153" height="787" alt="User accounts and group membership" src="https://github.com/user-attachments/assets/a3e65807-437c-49a7-91cd-2dd4fb538ebe" />
+<img width="1153" height="787" alt="Windows PowerShell ISE and Active Directory Management Interface-4ae4a140c84e474e96fbea64972b7d8b" src="https://github.com/user-attachments/assets/7c512344-daec-42b9-be1c-bc959772f984" />
+
 
 ## Step 6: Create the Group Policy Object (GPO)
 
@@ -136,7 +142,8 @@ In **Group Policy Management**, created **IT Security Policy** and linked it to 
 | Computer Config → Windows Settings → Security Settings → Local Policies → Security Options | Interactive logon: Machine inactivity limit | 900 seconds |
 | Computer Config → Administrative Templates → System → Removable Storage Access | All Removable Storage classes: Deny all access | Enabled |
 
-<img width="1203" height="765" alt="IT Security Policy settings" src="https://github.com/user-attachments/assets/35c74c86-a1f2-4aaa-80b8-ddd194290195" />
+<img width="1203" height="765" alt="Windows Group Policy Management Editor Password Settings-51cd968664744983ad0bf9dd8595d900" src="https://github.com/user-attachments/assets/1e08a3c3-31a5-4e5a-9929-85d4654b603d" />
+
 
 ## Step 7: Join the workstation to the domain
 
@@ -154,7 +161,8 @@ The workstation restarts to finish the join. Check on **DC01** that it landed in
 Get-ADComputer -Filter * -SearchBase "OU=IT,DC=lab,DC=local" | Select-Object Name, DistinguishedName
 ```
 
-<img width="1101" height="732" alt="Workstation in the IT OU" src="https://github.com/user-attachments/assets/89c471cb-73d0-4dca-9978-1901adf26738" />
+<img width="1101" height="732" alt="Windows PowerShell ISE console with command output-fea4a77a51974a93bee840530de7d63e" src="https://github.com/user-attachments/assets/af65f5ad-f94c-4dee-923f-3ed3dff80238" />
+
 
 ## Step 8: Allow IT_Admins to RDP into the workstation
 
@@ -172,14 +180,16 @@ Check:
 Get-LocalGroupMember -Group "Remote Desktop Users"
 ```
 
-<img width="1524" height="766" alt="IT_Admins in Remote Desktop Users" src="https://github.com/user-attachments/assets/645f1e81-654e-48ad-9b10-94ecf0ebc0ce" />
+<img width="1524" height="766" alt="Windows PowerShell ISE Console Window-3fac782078164d67a5a100f7efdbaee0" src="https://github.com/user-attachments/assets/3a3f4233-2a05-4d76-9ab5-7fbb0fffad27" />
+
 
 ## Step 9: Verify the GPO
 
 1. Sign out, then RDP into the workstation as **`LAB\alice.chen`**.
 2. Leave the session idle → it locks after 15 minutes.
 
-<img width="1025" height="677" alt="Session locked by GPO" src="https://github.com/user-attachments/assets/a1ca25bc-ed20-45b2-a77c-9e4ef97714ab" />
+<img width="1025" height="677" alt="Computer Login Screen-c606ea7c86df49a5b9f2452b310a87ad" src="https://github.com/user-attachments/assets/d2431186-0add-4bac-bf82-4f849e90b8ac" />
+
 
 **Troubleshooting:** if the session doesn't lock, the policy may not have reached the workstation yet. Run `gpupdate /force` on the workstation to reapply Group Policy right away, then test again. If it still doesn't lock, restart the workstation and retest.
 
@@ -189,6 +199,7 @@ Get-LocalGroupMember -Group "Remote Desktop Users"
 
 | Problem | Cause | Fix |
 |---|---|---|
+| Workstation couldn't join the domain: "domain controller could not be contacted" | The VNet's DNS pointed at the DC's **public** IP, but machines inside Azure reach each other over **private** IPs | Set the VNet's DNS server to the DC's private IP and restarted the workstation |
 | A domain user couldn't RDP into the workstation | Windows only allows administrators to RDP by default | Added `LAB\IT_Admins` to the workstation's Remote Desktop Users group |
 
 ## What I Learned
